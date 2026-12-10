@@ -1,45 +1,35 @@
-# Remind_me_later_api
+# Remind Me Later API
 
-## Overview
-This API stores reminders with date, time, message, and notification method (SMS/email) as specified in the assignment requirements.
+> Node.js · Express · SQLite
 
-## Features
+A small REST API for saving a reminder with a date, time, message, and preferred delivery method. It records the preference in SQLite. Sending SMS or email is outside the scope of this API.
 
-- Stores reminders in SQLite database
-- Validates input data
-- RESTful endpoint for creating reminders
-- Simple error handling
+## Start the API
 
-## Setup
+From the repository root, run the following with Node.js and npm installed.
 
-1. Clone this repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the server:
-   ```bash
-   npm start
-   ```
-## API Usage
+~~~bash
+npm ci
+npm start
+~~~
 
-**Endpoint:**  
-`POST /api/reminders`
+The default port is `3000` and can be overridden with `PORT`. The server initializes `reminders.db` in the working directory.
 
-**Request Example:**
-```bash
+## Create a reminder
+
+`POST /api/reminders` accepts a JSON body.
+
+| Field | Example | Validation |
+| --- | --- | --- |
+| `date` | `"2027-01-15"` | Required |
+| `time` | `"09:30"` | Required |
+| `message` | `"Send the application"` | Required |
+| `method` | `"email"` | Required. Accepts `email` or `sms` |
+
+~~~bash
 curl -X POST http://localhost:3000/api/reminders \
--H "Content-Type: application/json" \
--d '{
-  "date": "2023-12-31",
-  "time": "23:59",
-  "message": "Celebrate new year",
-  "method": "sms"
-}'
-```
+  -H 'Content-Type: application/json' \
+  -d '{"date":"2027-01-15","time":"09:30","message":"Send the application","method":"email"}'
+~~~
 
-## Technologies Used
-
-- Node.js (JavaScript runtime)
-- Express (web framework)
-- SQLite (database)
+A successful request returns `201 Created` with `success`, `reminderId`, and `message`. Invalid input returns `400` and a storage failure returns `500`. Date and time are stored as provided. The route and database schema live in [`server.js`](server.js).
