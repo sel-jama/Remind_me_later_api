@@ -4,6 +4,8 @@
 
 A small REST API for saving a reminder with a date, time, message, and preferred delivery method. It records the preference in SQLite. Sending SMS or email is outside the scope of this API.
 
+![Saving a reminder. Validate the request, insert a row, then return its identifier.](docs/project-diagram.svg)
+
 ## Start the API
 
 From the repository root, run the following with Node.js and npm installed.
